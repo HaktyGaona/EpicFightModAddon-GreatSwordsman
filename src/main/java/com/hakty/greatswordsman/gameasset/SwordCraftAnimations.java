@@ -1,5 +1,7 @@
 package com.hakty.greatswordsman.gameasset;
 
+import com.hakty.greatswordsman.api.MirroredAttackAnimation;
+import com.hakty.greatswordsman.api.StunAnimation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 
@@ -60,7 +62,7 @@ public class SwordCraftAnimations {
     public static AnimationAccessor<MovementAnimation> SWORDCRAFT_TYPE2_SNEAK;
     public static AnimationAccessor<MovementAnimation> SWORDCRAFT_TYPE2_SWIM;
     public static AnimationAccessor<ComboAttackAnimation> SWORDCRAFT_TYPE2_AUTO1;
-    public static AnimationAccessor<ComboAttackAnimation> SWORDCRAFT_TYPE2_AUTO2;
+    public static AnimationAccessor<MirroredAttackAnimation> SWORDCRAFT_TYPE2_AUTO2;
     public static AnimationAccessor<DashAttackAnimation> SWORDCRAFT_TYPE2_DASH;
     public static AnimationAccessor<AirSlashAnimation> SWORDCRAFT_TYPE2_AIRSLASH;
 
@@ -90,6 +92,9 @@ public class SwordCraftAnimations {
     public static AnimationAccessor<ComboAttackAnimation> STICK_AUTO1;
     public static AnimationAccessor<ComboAttackAnimation> STICK_AUTO2;
 
+    public static AnimationAccessor<StunAnimation> BIPED_HIT_UP;
+    public static AnimationAccessor<StunAnimation> BIPED_HIT_IN_AIR;
+    public static AnimationAccessor<StunAnimation> BIPED_HIT_FALL;
 
     @SubscribeEvent
     public static void registerAnimations(AnimationRegistryEvent event) {
@@ -217,10 +222,10 @@ public class SwordCraftAnimations {
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.0f)
                         .addProperty(AttackAnimationProperty.CANCELABLE_MOVE, false));
         SWORDCRAFT_TYPE2_AUTO2 = builder.nextAccessor("biped/combat/bastardsword/sword_type2_attack2", (accessor) ->
-                new ComboAttackAnimation(0.05f, accessor, Armatures.BIPED,
-                        new AttackAnimation.Phase(0.0f, 0.05f, 0.1f, 0.2f, 0.26f, 0.26f, Armatures.BIPED.get().toolR, null)
+                new MirroredAttackAnimation(0.05f, accessor, Armatures.BIPED,
+                        new AttackAnimation.Phase(0.0f, 0.05f, 0.1f, 0.2f, 0.26f, 0.26f, Armatures.BIPED.get().toolL, null)
                                 .addProperty(AttackPhaseProperty.MAX_STRIKES_MODIFIER, ValueModifier.setter(1)),
-                        new AttackAnimation.Phase(0.26f, 0.28f, 0.28f, 0.43f, 0.5f, 0.55f, Armatures.BIPED.get().toolR, null)
+                        new AttackAnimation.Phase(0.26f, 0.28f, 0.28f, 0.43f, 0.43f, 0.43f, Armatures.BIPED.get().toolL, null)
                                 .addProperty(AttackPhaseProperty.MAX_STRIKES_MODIFIER, ValueModifier.setter(1))
                                 .addProperty(AttackPhaseProperty.STUN_TYPE, StunType.SHORT))
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.6f));
@@ -259,6 +264,14 @@ public class SwordCraftAnimations {
         DRAW_SLASH = builder.nextAccessor("biped/skill/draw_slash", (accessor) ->
                 new AttackAnimation(0.05f, 0.08f, 0.1f, 0.21f, 0.36f, null, Armatures.BIPED.get().toolR, accessor, Armatures.BIPED)
                         .addProperty(AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.6f));
+
+        //Stun Animations
+
+        BIPED_HIT_UP = builder.nextAccessor("biped/stun/hit_up", (accessor) ->
+                new StunAnimation(0.05f, accessor, Armatures.BIPED)
+                        .addProperty(ActionAnimationProperty.NO_GRAVITY_TIME, TimePairList.create(new float[]{0.1f, 1.0f}))
+                        .addProperty(ActionAnimationProperty.MOVE_VERTICAL, true)
+        );
     }
 
 

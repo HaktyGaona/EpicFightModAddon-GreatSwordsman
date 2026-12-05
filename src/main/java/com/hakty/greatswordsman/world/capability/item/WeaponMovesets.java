@@ -33,7 +33,7 @@ public class WeaponMovesets {
 
     );
     public static final DeferredMoveset BASTARDSWORD_2H = REGISTRY.registerMoveset("bastardsword_2h", () -> Moveset.builder()
-            .addComboAttacks(SwordCraftAnimations.SWORDCRAFT_TYPE2_AUTO1, SwordCraftAnimations.SWORDCRAFT_TYPE2_DASH, SwordCraftAnimations.SWORDCRAFT_TYPE1_AIRSLASH)
+            .addComboAttacks(SwordCraftAnimations.SWORDCRAFT_TYPE2_AUTO1, SwordCraftAnimations.SWORDCRAFT_TYPE2_AUTO2, SwordCraftAnimations.SWORDCRAFT_TYPE2_DASH, SwordCraftAnimations.SWORDCRAFT_TYPE1_AIRSLASH)
             .addLivingMotionsRecursive(SwordCraftAnimations.SWORDCRAFT_TYPE2_IDLE, LivingMotions.IDLE)
             .addLivingMotionsRecursive(SwordCraftAnimations.SWORDCRAFT_TYPE2_WALK, LivingMotions.WALK, LivingMotions.CHASE)
             .addLivingMotionsRecursive(SwordCraftAnimations.SWORDCRAFT_TYPE2_KNEEL, LivingMotions.KNEEL)

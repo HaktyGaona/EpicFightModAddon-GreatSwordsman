@@ -6,6 +6,7 @@
   "refmap": "greatswordsman.refmap.json",
   "mixins": [
     "DodgeAnimationMixin",
+    "LivingEntityPatchMixin",
     "ParryingSkillMixin"
   ],
   "client": [],
